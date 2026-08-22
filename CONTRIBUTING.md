@@ -5,8 +5,8 @@ Thanks for your interest in improving StealthMap! 🎉
 ## Development setup
 
 ```powershell
-git clone https://github.com/TU_USUARIO/stealthmap.git
-cd stealthmap
+git clone https://github.com/Jaime-Barrera/StealthMap.git
+cd StealthMap
 powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
 .venv\Scripts\python -m pytest -q
 .venv\Scripts\python main.py

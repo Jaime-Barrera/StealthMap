@@ -108,8 +108,8 @@ Key design decisions — and *why* they matter to you:
 ### Option A — automated (recommended)
 
 ```powershell
-git clone https://github.com/TU_USUARIO/stealthmap.git
-cd stealthmap
+git clone https://github.com/Jaime-Barrera/StealthMap.git
+cd StealthMap
 powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
 .venv\Scripts\python main.py
 ```

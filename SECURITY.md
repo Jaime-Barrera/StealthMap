@@ -12,7 +12,7 @@ If you discover a security vulnerability in StealthMap, please **do not open a
 public GitHub issue**.
 
 Instead, use [GitHub's private vulnerability reporting](
-https://github.com/TU_USUARIO/stealthmap/security/advisories/new) or contact
+https://github.com/Jaime-Barrera/StealthMap/security/advisories/new) or contact
 the maintainers privately.
 
 Please include:

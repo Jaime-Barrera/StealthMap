@@ -12,7 +12,7 @@ license = { text = "GPL-3.0-or-later" }
 authors = [{ name = "StealthMap contributors" }]
 keywords = ["gps", "iphone", "location", "spoofing", "ios", "usb", "pymobiledevice3"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: X11 Applications :: Qt",
     "Intended Audience :: Developers",
     "Intended Audience :: End Users/Desktop",
@@ -33,8 +33,8 @@ dependencies = [
 dev = ["pytest>=8"]
 
 [project.urls]
-Homepage = "https://github.com/TU_USUARIO/stealthmap"
-Issues = "https://github.com/TU_USUARIO/stealthmap/issues"
+Homepage = "https://github.com/Jaime-Barrera/StealthMap"
+Issues = "https://github.com/Jaime-Barrera/StealthMap/issues"
 
 [project.scripts]
 stealthmap = "stealthmap.app:main"
