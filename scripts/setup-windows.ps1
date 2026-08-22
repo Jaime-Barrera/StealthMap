@@ -8,19 +8,11 @@ Write-Host "==> StealthMap setup" -ForegroundColor Cyan
 
 # 1) Locate Python
 $python = $null
-foreach ($candidate in @(@("py", "-3.13"), @("py", "-3.12"), @("py", "-3.11"), @("py", "-3.10"))) {
+foreach ($candidate in @(@("py", "-3.13"), @("py", "-3.12"), @("py", "-3.11"), @("py", "-3.10"), @("python"))) {
     try {
-        $null = & $candidate[0] $candidate[1] --version 2>$null
-        if ($LASTEXITCODE -eq 0) { $python = @(& $candidate[0], $candidate[1]); break }
+        $null = & $candidate[0] ($candidate | Select-Object -Skip 1) --version 2>$null
+        if ($LASTEXITCODE -eq 0) { $python = @($candidate); break }
     } catch {}
-}
-if (-not $python) {
-    foreach ($exe in @("python")) {
-        try {
-            $null = & $exe --version 2>$null
-            if ($LASTEXITCODE -eq 0) { $python = @($exe); break }
-        } catch {}
-    }
 }
 if (-not $python) {
     Write-Error "Python 3.10-3.13 was not found. Install it from https://www.python.org/downloads/"
