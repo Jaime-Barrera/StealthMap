@@ -74,7 +74,7 @@ def export_gpx(points: list[RoutePoint], path: str | Path) -> Path:
         },
     )
     track = ET.SubElement(root, "trk")
-    ET.SubElement(track, "name").text = "Ruta StealthMap"
+    ET.SubElement(track, "name").text = "StealthMap Route"
     segment = ET.SubElement(track, "trkseg")
     for point in points:
         trkpt = ET.SubElement(

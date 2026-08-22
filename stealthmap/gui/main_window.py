@@ -21,11 +21,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from stealthmap.core.device import DeviceManager, DeviceError, usbmux_available
+from stealthmap.core.device import DeviceManager, DeviceError, DeviceInfo, usbmux_available
 from stealthmap.core.geocode import Place, GeocodingError, search_places
 from stealthmap.core.location import LocationController
 from stealthmap.core.route import build_route, export_gpx
 from stealthmap.gui.map_widget import MapWidget
+
+_GPX_SESSION_PATH: str | None = None
 
 DARK_STYLE = """
 * { font-family: "Sora", "Segoe UI", sans-serif; font-size: 13px; color: #e0e2e8; }
@@ -272,6 +274,7 @@ class MainWindow(QMainWindow):
         self.device_chip = QLabel("No device", header)
         self.device_chip.setObjectName("deviceChip")
         self.device_chip.setAlignment(Qt.AlignCenter)
+        self.device_chip.setTextFormat(Qt.PlainText)
         row.addWidget(title)
         row.addStretch(stretch=1)
         row.addWidget(self.device_chip)
@@ -584,8 +587,11 @@ def _error(parent: QWidget, text: str) -> None:
     _plain(QMessageBox.Critical, "StealthMap", text, parent)
 
 def _temp_gpx_path() -> str:
-    directory = Path(tempfile.gettempdir()) / "stealthmap"
-    directory.mkdir(exist_ok=True)
-    handle, path = tempfile.mkstemp(prefix="route_", suffix=".gpx", dir=directory)
-    Path(handle).close()
-    return path
+    global _GPX_SESSION_PATH
+    if _GPX_SESSION_PATH is None:
+        directory = Path(tempfile.gettempdir()) / "stealthmap"
+        directory.mkdir(exist_ok=True)
+        handle, path = tempfile.mkstemp(prefix="route_", suffix=".gpx", dir=directory)
+        Path(handle).close()
+        _GPX_SESSION_PATH = path
+    return _GPX_SESSION_PATH

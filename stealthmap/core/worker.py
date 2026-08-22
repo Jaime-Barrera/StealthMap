@@ -111,7 +111,7 @@ async def _command_loop(sim) -> None:
 
                 play_task.add_done_callback(_on_done)
             else:
-                _ack({"ok": False, "cmd": str(command), "error": "Comando desconocido."})
+                _ack({"ok": False, "cmd": str(command), "error": "Unknown command."})
         except Exception as exc:
             _ack({"ok": False, "cmd": str(command), "error": _friendly(exc)})
 
