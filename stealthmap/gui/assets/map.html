@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <title>StealthMap</title>
+  <link rel="stylesheet" href="leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+  <style>
+    html, body { height: 100%; margin: 0; background: #e8e6e1; }
+    #map { height: 100%; width: 100%; background: #e8e6e1; }
+    #hint {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(28, 32, 36, .92); color: #c2c7ce; padding: 8px 20px;
+      border: 1px solid #42474e; border-radius: 9999px;
+      font: 12px "Sora", "Segoe UI", sans-serif; z-index: 1000;
+      pointer-events: none;
+    }
+    .leaflet-control-attribution {
+      background: rgba(11, 15, 18, .85) !important;
+      color: #8c9198 !important;
+      font: 10px "Segoe UI", sans-serif !important;
+    }
+    .leaflet-control-attribution a { color: #a6c8ff !important; }
+    .gm-pin {
+      width: 22px; height: 22px;
+      background: #a6c8ff;
+      border: 3px solid #004787;
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(166, 200, 255, .8), 0 2px 6px rgba(0, 0, 0, .55);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="hint">Click on the map to choose the location</div>
+  <script src="leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script>
+    let bridge = null;
+    let marker = null;
+
+    new QWebChannel(qt.webChannelTransport, function (channel) {
+      bridge = channel.objects.bridge;
+    });
+
+    const map = L.map("map", {
+      zoomControl: true,
+      zoomAnimation: false,
+      fadeAnimation: false,
+      markerZoomAnimation: false,
+      inertia: false,
+      updateWhenIdle: true,
+      updateWhenZooming: false,
+      keepBuffer: 3,
+    }).setView([23.6345, -102.5528], 5);
+
+    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; Colaboradores de OpenStreetMap",
+      maxZoom: 19,
+      maxNativeZoom: 19,
+      updateWhenIdle: true,
+    });
+    tiles.addTo(map);
+
+    map.on("click", function (event) {
+      setMarkerInternal(event.latlng.lat, event.latlng.lng);
+      if (bridge) bridge.pickLocation(event.latlng.lat, event.latlng.lng);
+    });
+
+    const pinIcon = L.divIcon({
+      className: "",
+      html: '<div class="gm-pin"></div>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 15],
+    });
+
+    function setMarkerInternal(lat, lng) {
+      if (marker) {
+        marker.setLatLng([lat, lng]);
+      } else {
+        marker = L.marker([lat, lng], { draggable: true, icon: pinIcon }).addTo(map);
+        marker.on("dragend", function () {
+          const position = marker.getLatLng();
+          if (bridge) bridge.pickLocation(position.lat, position.lng);
+        });
+      }
+    }
+
+    window.mapApi = {
+      setCenter: function (lat, lng, zoom) {
+        map.setView([lat, lng], zoom || 13);
+      },
+      setMarker: function (lat, lng) {
+        setMarkerInternal(lat, lng);
+        map.panTo([lat, lng]);
+      },
+      clearMarker: function () {
+        if (marker) {
+          map.removeLayer(marker);
+          marker = null;
+        }
+      },
+      invalidateSize: function () {
+        setTimeout(function () {
+          map.invalidateSize(false);
+        }, 60);
+      },
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stealthmap"
+version = "1.0.0"
+description = "Change your iPhone GPS location over USB from Windows, no jailbreak required."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "StealthMap contributors" }]
+keywords = ["gps", "iphone", "location", "spoofing", "ios", "usb", "pymobiledevice3"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "PySide6>=6.8,<7",
+    "pymobiledevice3>=10.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/TU_USUARIO/stealthmap"
+Issues = "https://github.com/TU_USUARIO/stealthmap/issues"
+
+[project.scripts]
+stealthmap = "stealthmap.app:main"
+
+[tool.setuptools.packages.find]
+include = ["stealthmap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

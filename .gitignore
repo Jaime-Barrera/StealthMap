@@ -1,0 +1,98 @@
+# ============================================================
+# StealthMap - .gitignore
+# Goal: track ONLY source + assets. Never commit virtualenvs,
+# compiled caches, IDE configs, local device data or secrets.
+# ============================================================
+
+# --- Virtual environments -------------------------------------
+# CRITICAL: .venv contains third-party binaries and a locally
+# generated compatibility stub. Never publish it.
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python runtime artifacts ---------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+eggs/
+develop.cfg
+
+# --- Build & distribution --------------------------------------
+build/
+dist/
+wheels/
+*.whl
+*.spec
+pip-wheel-metadata/
+MANIFEST
+
+# --- Test / coverage tooling -----------------------------------
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.cache
+
+# --- Static analysis / type checking caches --------------------
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pylint.d/
+
+# --- Logs -------------------------------------------------------
+*.log
+logs/
+pip-log.txt
+
+# --- Local application data (never ship user/device data) ------
+# Runtime map-tile cache and any pairing/session artifacts must
+# stay on the user's machine.
+webdata/
+.pymobiledevice3/
+*.pairingdb
+*.plist.orig
+
+# --- Environment variables & secrets ---------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# --- IDEs & editors --------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.sublime-project
+.sublime-workspace
+
+# --- Operating systems ------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Notebooks (local experiments only) --------------------------
+.ipynb_checkpoints/
+
+# --- Note --------------------------------------------------------
+# Runtime GPX routes are written to %TEMP%\stealthmap\, never to the
+# repo. If you ever add sample GPX fixtures for tests, place them in
+# tests/fixtures/ and force-add them explicitly:
+#   git add -f tests/fixtures/sample.gpx
