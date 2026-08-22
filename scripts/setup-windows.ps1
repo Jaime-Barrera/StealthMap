@@ -44,7 +44,7 @@ $deps = @(
     "typer-injector", "defusedxml", "pywin32; platform_system=='Windows'",
     "av>=14; platform_system!='Darwin'", "pmd-pytcp>=0.3.7",
     "asgiwebdav>=2.0.1", "backports.zstd", "remotezip2", "click>=8.1.7",
-    "pycryptodome>=18", "pylzss==0.3.4"
+    "pycryptodome>=3.19", "pylzss==0.3.4"
 )
 & $vp -m pip install --quiet --disable-pip-version-check @deps
 if ($LASTEXITCODE -ne 0) { Write-Error "pip failed (dependencies step)."; exit 1 }
