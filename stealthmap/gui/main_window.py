@@ -1,5 +1,6 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
+import os
 import tempfile
 from pathlib import Path
 from typing import Callable
@@ -592,6 +593,6 @@ def _temp_gpx_path() -> str:
         directory = Path(tempfile.gettempdir()) / "stealthmap"
         directory.mkdir(exist_ok=True)
         handle, path = tempfile.mkstemp(prefix="route_", suffix=".gpx", dir=directory)
-        Path(handle).close()
+        os.close(handle)
         _GPX_SESSION_PATH = path
     return _GPX_SESSION_PATH
